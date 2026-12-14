@@ -1,0 +1,91 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "description": "Enter the private IP address of the SAVE Internet Access Module (IAM). Setup only reads status. Use a trusted network because IAM uses unencrypted HTTP.",
+        "data": {
+          "host": "IAM IP address"
+        }
+      },
+      "reconfigure": {
+        "description": "Enter the new private IP address of the same IAM. Existing entities will be kept.",
+        "data": {
+          "host": "IAM IP address"
+        }
+      }
+    },
+    "error": {
+      "invalid_host": "Enter a private IPv4 or unique local IPv6 address without a port, path or URL scheme.",
+      "cannot_connect": "Could not read the required SAVE registers. Check the address, local HTTP access and IAM compatibility."
+    },
+    "abort": {
+      "already_configured": "This address is already configured.",
+      "reconfigure_successful": "The IAM address was updated."
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "manual_fallback": {
+        "name": "Return to manual mode"
+      }
+    },
+    "button": {
+      "refresh": {
+        "name": "Start refresh"
+      },
+      "resume": {
+        "name": "End refresh"
+      }
+    },
+    "select": {
+      "manual_level": {
+        "name": "Manual fan speed",
+        "state": {
+          "low": "Low",
+          "normal": "Normal",
+          "high": "High"
+        }
+      }
+    },
+    "sensor": {
+      "mode": {
+        "name": "Operating mode",
+        "state": {
+          "auto": "Auto",
+          "manual": "Manual",
+          "crowded": "Crowded",
+          "refresh": "Refresh",
+          "fireplace": "Fireplace",
+          "away": "Away",
+          "holiday": "Holiday",
+          "cooker_hood": "Cooker hood",
+          "vacuum_cleaner": "Vacuum cleaner",
+          "input_1": "Digital input 1",
+          "input_2": "Digital input 2",
+          "input_3": "Digital input 3",
+          "pressure_guard": "Pressure guard"
+        }
+      },
+      "refresh_duration": {
+        "name": "Refresh duration"
+      },
+      "refresh_remaining": {
+        "name": "Refresh time remaining"
+      }
+    }
+  },
+  "exceptions": {
+    "connection": {
+      "message": "Could not read a valid status from the IAM."
+    },
+    "busy": {
+      "message": "The IAM is busy. Wait for the current operation to finish."
+    },
+    "locked": {
+      "message": "The current operating mode, speed or return setting prevents this action."
+    },
+    "unconfirmed": {
+      "message": "The unit may have received the command. Check its current state before trying again."
+    }
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "description": "Ange den privata IP-adressen till SAVE-enhetens internetmodul (IAM). Vid installationen läses bara status. Använd ett betrott nätverk eftersom IAM använder okrypterad HTTP.",
+        "data": {
+          "host": "IAM-modulens IP-adress"
+        }
+      },
+      "reconfigure": {
+        "description": "Ange den nya privata IP-adressen till samma IAM. Befintliga entiteter behålls.",
+        "data": {
+          "host": "IAM-modulens IP-adress"
+        }
+      }
+    },
+    "error": {
+      "invalid_host": "Ange en privat IPv4-adress eller lokal IPv6-adress (ULA) utan port, sökväg eller protokoll.",
+      "cannot_connect": "Det gick inte att läsa SAVE-registren. Kontrollera adressen, lokal HTTP-åtkomst och att IAM-modulen är kompatibel."
+    },
+    "abort": {
+      "already_configured": "Den här adressen är redan konfigurerad.",
+      "reconfigure_successful": "IAM-modulens adress har uppdaterats."
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "manual_fallback": {
+        "name": "Manuell återgång"
+      }
+    },
+    "button": {
+      "refresh": {
+        "name": "Starta vädring"
+      },
+      "resume": {
+        "name": "Avsluta vädring"
+      }
+    },
+    "select": {
+      "manual_level": {
+        "name": "Manuell fläkthastighet",
+        "state": {
+          "low": "Låg",
+          "normal": "Normal",
+          "high": "Hög"
+        }
+      }
+    },
+    "sensor": {
+      "mode": {
+        "name": "Driftläge",
+        "state": {
+          "auto": "Auto",
+          "manual": "Manuellt",
+          "crowded": "Många personer",
+          "refresh": "Vädring",
+          "fireplace": "Eldstad",
+          "away": "Borta",
+          "holiday": "Semester",
+          "cooker_hood": "Spiskåpa",
+          "vacuum_cleaner": "Dammsugare",
+          "input_1": "Digital ingång 1",
+          "input_2": "Digital ingång 2",
+          "input_3": "Digital ingång 3",
+          "pressure_guard": "Tryckvakt"
+        }
+      },
+      "refresh_duration": {
+        "name": "Vädringstid"
+      },
+      "refresh_remaining": {
+        "name": "Återstående vädringstid"
+      }
+    }
+  },
+  "exceptions": {
+    "connection": {
+      "message": "Det gick inte att läsa giltig status från IAM-modulen."
+    },
+    "busy": {
+      "message": "IAM-modulen är upptagen. Vänta tills pågående anrop är klart."
+    },
+    "locked": {
+      "message": "Aktuellt driftläge, fläkthastighet eller inställning för återgång hindrar åtgärden."
+    },
+    "unconfirmed": {
+      "message": "Aggregatet kan ha tagit emot kommandot. Kontrollera aktuellt läge innan du försöker igen."
+    }
+  }
+}

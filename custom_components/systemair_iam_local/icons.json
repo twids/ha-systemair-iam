@@ -1,0 +1,33 @@
+{
+  "entity": {
+    "binary_sensor": {
+      "manual_fallback": {
+        "default": "mdi:restore"
+      }
+    },
+    "button": {
+      "refresh": {
+        "default": "mdi:weather-windy"
+      },
+      "resume": {
+        "default": "mdi:timer-stop-outline"
+      }
+    },
+    "select": {
+      "manual_level": {
+        "default": "mdi:fan"
+      }
+    },
+    "sensor": {
+      "mode": {
+        "default": "mdi:air-filter"
+      },
+      "refresh_duration": {
+        "default": "mdi:timer-cog-outline"
+      },
+      "refresh_remaining": {
+        "default": "mdi:timer-sand"
+      }
+    }
+  }
+}

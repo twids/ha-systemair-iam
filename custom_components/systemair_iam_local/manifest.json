@@ -1,0 +1,12 @@
+{
+  "domain": "systemair_iam_local",
+  "name": "Systemair SAVE IAM Local",
+  "codeowners": ["@twids"],
+  "config_flow": true,
+  "documentation": "https://github.com/twids/ha-systemair-iam",
+  "integration_type": "device",
+  "iot_class": "local_polling",
+  "issue_tracker": "https://github.com/twids/ha-systemair-iam/issues",
+  "requirements": [],
+  "version": "0.1.0"
+}
