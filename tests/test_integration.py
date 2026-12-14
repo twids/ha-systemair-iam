@@ -213,15 +213,19 @@ async def test_busy_rejects_overlapping_commands(hass: HomeAssistant) -> None:
     started = asyncio.Event()
     release = Event()
     loop = asyncio.get_running_loop()
+    actions = []
 
-    def wait_for_readback(action: str) -> Status:
+    # The HA test harness executes Mock instances inline. A regular method
+    # runs in the real executor, leaving the event loop free for the second call.
+    def wait_for_readback(self: Client, action: str) -> Status:
+        actions.append(action)
         loop.call_soon_threadsafe(started.set)
         assert release.wait(5)
         return replace(MANUAL, level=4)
 
     with (
         patch.object(Client, "read", return_value=MANUAL),
-        patch.object(Client, "apply", side_effect=wait_for_readback) as apply,
+        patch.object(Client, "apply", new=wait_for_readback),
     ):
         entry = await configure(hass)
         command = entry.runtime_data.async_command
@@ -233,7 +237,7 @@ async def test_busy_rejects_overlapping_commands(hass: HomeAssistant) -> None:
         finally:
             release.set()
             await first
-        apply.assert_called_once_with("high")
+        assert actions == ["high"]
 
 
 @pytest.mark.parametrize(
